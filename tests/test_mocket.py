@@ -221,6 +221,15 @@ def test_patch(
     assert os.getcwd() == "foo"
 
 
+def test_mocketize_twice_nested():
+    with Mocketizer(strict_mode=True):
+        with Mocketizer(strict_mode=True):
+            pass
+
+    url = "http://httpbin.local/ip"
+    assert httpx.get(url).status_code == 200
+
+
 @pytest.mark.skipif(not psutil.POSIX, reason="Uses a POSIX-only API to test")
 @pytest.mark.skipif('os.getenv("SKIP_TRUE_HTTP", False)')
 @pytest.mark.asyncio
